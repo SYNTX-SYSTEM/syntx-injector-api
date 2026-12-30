@@ -64,6 +64,12 @@ async def load_wrapper_stream(
       - Tonalität (formell, casual, wissenschaftlich)
       - Denkweise (systemisch, linear, assoziativ)
     """
+    # Explicit opt-out for clients that need the model's native response.
+    # This is deliberately different from an omitted mode: omitted mode keeps
+    # the configured runtime wrapper for existing SYNTX consumers.
+    if mode and mode.strip().lower() in {"none", "off", "disabled", "raw"}:
+        return "", []
+
     wrapper_texts: List[str] = []
     wrapper_chain: List[str] = []
     
